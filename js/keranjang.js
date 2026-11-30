@@ -1,4 +1,3 @@
-// halaman keranjang dan form pesan. pesanan disimpan di localStorage (ks_orders)
 const ONGKIR = 8000; // contoh aja
 const OBAT = DAFTAR_OBAT;
 const BAYAR = [

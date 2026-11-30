@@ -1,6 +1,4 @@
-// keranjang disimpan di browser (fazril), dipakai apotek, cek gejala, dan keranjang
-const Cart = {
-  // bentuknya { idProduk: jumlah }
+const Cart = {  
   all() {
     return store.get("ks_cart", {});
   },
