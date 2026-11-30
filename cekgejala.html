@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KitaSehat – Cek Gejala</title>
+
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+  <link rel="stylesheet" href="css/base.css" />
+</head>
+
+<body data-page="cekgejala" class="d-flex flex-column min-vh-100">
+  <div id="site-header"></div>
+
+  <main class="container py-4">
+    <h1>Cek Gejala</h1>
+    <p class="text-secondary fs-5" style="max-width: 60ch">
+      Tulis keluhanmu dengan kata-katamu sendiri, atau pilih dari saran. Maksimal 3 gejala.
+    </p>
+
+    <div class="row g-4 mt-1">
+      <div class="col-lg-8">
+        <form class="input-group" id="form-gejala">
+          <label for="q" class="visually-hidden">Tulis atau cari gejala</label>
+          <input id="q" class="form-control" autocomplete="off"
+            placeholder="Tulis atau cari gejala, misalnya tenggorokan perih" />
+          <button class="btn btn-primary" type="submit">Tambah</button>
+        </form>
+
+        <div class="d-flex flex-wrap gap-2 my-2" id="saran" aria-live="polite"></div>
+
+        <b>Gejala yang kamu pilih</b>
+        <div class="d-flex flex-wrap gap-2 my-2" id="terpilih"></div>
+
+        <b>Pilihan cepat</b>
+        <div class="d-flex flex-wrap gap-2 my-2" id="cepat"></div>
+
+        <b>Usiamu</b>
+        <div class="d-flex flex-wrap gap-2 my-2" id="usia"></div>
+
+        <b>Sudah berapa lama kamu merasakannya?</b>
+        <div class="d-flex flex-wrap gap-2 my-2" id="durasi"></div>
+
+        <button class="btn btn-primary mt-2" id="btn-hasil" type="button">Lihat kemungkinan</button>
+
+        <div id="hasil" class="mt-4" aria-live="polite"></div>
+      </div>
+
+      <aside class="col-lg-4">
+        <div class="ks-mist rounded-4 p-4 border border-primary">
+          <h2 class="h5">Segera cari bantuan medis jika:</h2>
+          <ul>
+            <li>Sesak napas atau nyeri dada</li>
+            <li>Pingsan atau kejang</li>
+            <li>Demam tinggi lebih dari 3 hari</li>
+            <li>Gejala memburuk lebih cepat</li>
+          </ul>
+          <a class="btn btn-danger" href="tel:119">Hubungi 119</a>
+        </div>
+      </aside>
+    </div>
+  </main>
+
+  <div id="site-footer" class="mt-auto pt-5"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="js/util.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/layout.js"></script>
+  <script src="js/data/gejala.js"></script>
+  <script src="js/cekgejala.js"></script>
+</body>
+
+</html>
