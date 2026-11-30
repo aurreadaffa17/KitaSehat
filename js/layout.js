@@ -1,7 +1,7 @@
 (function () {
     const MENU = [
         ['index.html', 'Beranda', 'beranda'],
-        ['cek-gejala.html', 'Cek Gejala', 'cek-gejala'],
+        ['cekgejala.html', 'Cek Gejala', 'cekgejala'],
         ['konsultasi.html', 'Konsultasi', 'konsultasi'],
         ['apotek.html', 'Apotek', 'apotek'],
         ['artikel.html', 'Artikel', 'artikel']

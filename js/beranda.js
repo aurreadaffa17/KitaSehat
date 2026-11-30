@@ -9,7 +9,7 @@ chipGroup($('hero-chips'), ['Demam', 'Batuk', 'Sakit kepala', 'Diare'], {
 $('hero-form').onsubmit = (e) => {
     e.preventDefault();
     const q = $('hero-q').value.trim();
-    location.href = 'cek-gejala.html' + (q ? '?q=' + encodeURIComponent(q) : '');
+    location.href = 'cekgejala.html' + (q ? '?q=' + encodeURIComponent(q) : '');
 };
 
 $('btn-lokasi').onclick = () => {
