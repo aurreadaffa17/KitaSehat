@@ -143,54 +143,108 @@ const KONDISI = [
   }
 ];
 
-const OBAT_GEJALA = {
-  Demam: ['parasetamol', 'vit-c'],
-  Batuk: ['sirup-batuk', 'vit-c'],
-  'Sakit tenggorokan': ['parasetamol', 'vit-c'],
-  'Sakit kepala': ['parasetamol'],
-  Diare: ['oralit', 'zinc'],
-  Mual: ['antasida'],
-  Pilek: ['vit-c'],
-  'Nyeri perut': ['antasida'],
-  'Nyeri otot': ['parasetamol'],
-  'Sulit tidur': []
-};
-
+// rekomendasi obat. ID harus sama dengan DAFTAR_OBAT di util.js.
+// Informasi ini merupakan contoh untuk proyek dan bukan resep pengobatan.
 const REKOMENDASI = {
   parasetamol: {
     fungsi: 'Meredakan demam dan nyeri',
-    dewasa:
-      'Dewasa: 1–2 tablet (500–1000 mg), bisa diulang tiap 4–6 jam bila perlu. ' +
-      'Maksimal 8 tablet (4 g) dalam 24 jam.',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan atau arahan apoteker.',
     catatan: 'Jangan digabung dengan obat lain yang juga mengandung parasetamol.'
   },
+
   'sirup-batuk': {
-    fungsi: 'Meredakan batuk',
-    dewasa: 'Ikuti aturan pakai pada label kemasan, karena kandungan tiap produk berbeda.',
-    catatan: 'Periksa ke dokter bila batuk lebih dari 2 minggu atau ada darah.'
+    fungsi: 'Membantu meredakan batuk',
+    dewasa: 'Ikuti aturan pakai pada label kemasan karena kandungan tiap produk dapat berbeda.',
+    catatan: 'Periksa ke dokter bila batuk lebih dari 2 minggu atau disertai darah.'
   },
+
   oralit: {
-    fungsi: 'Mengganti cairan dan garam saat diare',
-    dewasa:
-      'Larutkan 1 sachet dalam air matang sesuai petunjuk kemasan, minum sedikit demi sedikit. ' +
-      'Habiskan dalam 24 jam.',
-    catatan: 'Periksa ke dokter bila ada darah di BAB atau tanda dehidrasi berat.'
+    fungsi: 'Mengganti cairan dan elektrolit saat diare',
+    dewasa: 'Larutkan sesuai petunjuk pada kemasan dan minum sedikit demi sedikit.',
+    catatan: 'Oralit menjadi prioritas untuk mengganti cairan. Periksa bila ada tanda dehidrasi atau BAB berdarah.'
   },
+
   antasida: {
-    fungsi: 'Meredakan perih lambung',
-    dewasa:
-      'Dewasa: 1–2 tablet dikunyah, 3–4 kali sehari, sekitar 1 jam setelah makan dan sebelum ' +
-      'tidur. Ikuti label kemasan.',
-    catatan: 'Jangan dipakai terus-menerus tanpa konsultasi.'
+    fungsi: 'Membantu meredakan perih lambung',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Jangan digunakan terus-menerus tanpa konsultasi tenaga kesehatan.'
   },
+
   'vit-c': {
-    fungsi: 'Membantu menjaga daya tahan tubuh',
-    dewasa: 'Dewasa: 1 tablet (500 mg) sekali sehari, sesudah makan. Ikuti label kemasan.',
-    catatan: 'Pelengkap, bukan obat penyembuh. Jangan melebihi aturan pada kemasan.'
+    fungsi: 'Suplemen vitamin C untuk membantu memenuhi kebutuhan vitamin harian',
+    dewasa: 'Gunakan sesuai aturan pakai dan takaran pada kemasan.',
+    catatan: 'Suplemen bukan pengganti makanan bergizi dan tidak secara langsung menyembuhkan flu.'
   },
+
   zinc: {
-    fungsi: 'Pendamping oralit saat diare',
-    dewasa: 'Dewasa: 1 tablet (20 mg) sekali sehari, sesudah makan. Ikuti label kemasan.',
-    catatan: 'Pendamping oralit, bukan pengganti. Bisa membuat mual bila diminum saat perut kosong.'
+    fungsi: 'Membantu memenuhi kebutuhan zinc dan mendukung fungsi tubuh',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Zinc dapat digunakan pada kondisi tertentu, termasuk diare, berdasarkan anjuran tenaga kesehatan.'
+  },
+
+  Ibuprofen: {
+    fungsi: 'Membantu meredakan nyeri dan peradangan',
+    dewasa: 'Gunakan hanya sesuai aturan pada kemasan dan arahan apoteker.',
+    catatan: 'Hindari bila dicurigai DBD. Perhatikan risiko gangguan lambung, ginjal, alergi, dan kondisi tertentu lainnya.'
+  },
+
+  Bromhexine: {
+    fungsi: 'Membantu mengencerkan dahak',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Lebih sesuai untuk batuk berdahak. Tanyakan kepada apoteker bila ragu.'
+  },
+
+  Guaifenesin: {
+    fungsi: 'Membantu mengeluarkan dahak',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Perbanyak minum air putih. Tanyakan kepada apoteker sebelum digunakan bersama obat batuk lain.'
+  },
+
+  Attapulgite: {
+    fungsi: 'Membantu mengurangi frekuensi BAB pada kondisi diare tertentu',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Tidak menggantikan oralit. Periksa ke tenaga kesehatan bila diare disertai darah, demam tinggi, atau dehidrasi.'
+  },
+
+  'Vermoran Mebendazole': {
+    fungsi: 'Obat untuk menangani infeksi cacing tertentu',
+    dewasa: 'Gunakan hanya sesuai petunjuk kemasan atau arahan tenaga kesehatan.',
+    catatan: 'Bukan obat untuk nyeri perut biasa. Penggunaannya perlu disesuaikan dengan jenis infeksi cacing.'
+  },
+
+  'Antasida DOEN Suspensi': {
+    fungsi: 'Membantu meredakan keluhan asam lambung',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Perhatikan aturan penggunaan dan jarak dengan obat lain sesuai arahan apoteker.'
+  },
+
+  'IPI B': {
+    fungsi: 'Suplemen vitamin B kompleks untuk membantu memenuhi kebutuhan vitamin B',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Suplemen bukan pengganti pola makan bergizi.'
+  },
+
+  'IPI B12': {
+    fungsi: 'Suplemen vitamin B12 untuk membantu memenuhi kebutuhan vitamin B12',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Konsultasikan dengan tenaga kesehatan bila keluhan lemas atau kesemutan berlanjut.'
+  },
+
+  'IPI B1': {
+    fungsi: 'Suplemen vitamin B1 untuk membantu memenuhi kebutuhan vitamin B1',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Gunakan sesuai kebutuhan dan jangan melebihi aturan pada kemasan.'
+  },
+
+  'IPI D': {
+    fungsi: 'Suplemen vitamin D3 untuk membantu memenuhi kebutuhan vitamin D',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Hindari penggunaan berlebihan tanpa arahan tenaga kesehatan.'
+  },
+
+  'IPI E': {
+    fungsi: 'Suplemen vitamin E untuk membantu memenuhi kebutuhan vitamin E',
+    dewasa: 'Gunakan sesuai aturan pakai pada kemasan.',
+    catatan: 'Gunakan sesuai takaran pada kemasan dan konsultasikan bila sedang mengonsumsi obat lain.'
   }
 };
