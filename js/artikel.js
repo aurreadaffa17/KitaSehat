@@ -32,7 +32,7 @@ function tampilDetail(a) {
             <b>Segera periksa ke tenaga kesehatan jika:</b><br />${a.bahaya}
         </div>
         <p class="text-secondary small">
-            Sumber: [nama dokter atau lembaga]. Artikel ini bersifat edukatif dan bukan pengganti diagnosis.
+            Sumber: Kementrian Kesehatan RI. Artikel ini bersifat edukatif dan bukan pengganti diagnosis.
         </p>
         <h2 class="h4 mt-5 mb-3">Artikel terkait</h2>
         <div class="row g-3">${terkait}</div>`;

@@ -46,11 +46,11 @@ function mulai() {
   $('daftar').innerHTML = hasil.length
     ? hasil.map(kartuPesanan).join('')
     : `<div class="col-12">
-         <div class="card card-body text-center">
-           <p>Belum ada pesanan.</p>
-           <div><a class="btn btn-primary" href="apotek.html">Belanja di Apotek</a></div>
-         </div>
-       </div>`;
+        <div class="card card-body text-center">
+          <p>Belum ada pesanan.</p>
+          <div><a class="btn btn-primary" href="apotek.html">Belanja di Apotek</a></div>
+        </div>
+      </div>`;
 }
 
 mulai();
