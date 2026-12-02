@@ -143,6 +143,19 @@ const KONDISI = [
   }
 ];
 
+const OBAT_GEJALA = {
+  Demam: ['parasetamol', 'vit-c'],
+  Batuk: ['sirup-batuk', 'vit-c'],
+  'Sakit tenggorokan': ['parasetamol', 'vit-c'],
+  'Sakit kepala': ['parasetamol'],
+  Diare: ['oralit', 'zinc'],
+  Mual: ['antasida'],
+  Pilek: ['vit-c'],
+  'Nyeri perut': ['antasida'],
+  'Nyeri otot': ['parasetamol'],
+  'Sulit tidur': []
+};
+
 const REKOMENDASI = {
   parasetamol: {
     fungsi: 'Meredakan demam dan nyeri',
@@ -169,5 +182,15 @@ const REKOMENDASI = {
       'Dewasa: 1–2 tablet dikunyah, 3–4 kali sehari, sekitar 1 jam setelah makan dan sebelum ' +
       'tidur. Ikuti label kemasan.',
     catatan: 'Jangan dipakai terus-menerus tanpa konsultasi.'
+  },
+  'vit-c': {
+    fungsi: 'Membantu menjaga daya tahan tubuh',
+    dewasa: 'Dewasa: 1 tablet (500 mg) sekali sehari, sesudah makan. Ikuti label kemasan.',
+    catatan: 'Pelengkap, bukan obat penyembuh. Jangan melebihi aturan pada kemasan.'
+  },
+  zinc: {
+    fungsi: 'Pendamping oralit saat diare',
+    dewasa: 'Dewasa: 1 tablet (20 mg) sekali sehari, sesudah makan. Ikuti label kemasan.',
+    catatan: 'Pendamping oralit, bukan pengganti. Bisa membuat mual bila diminum saat perut kosong.'
   }
 };

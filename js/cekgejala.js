@@ -2,17 +2,19 @@
 let S = []; // gejala yang dipilih
 let DUR = -1; // 0: kurang dari 3 hari, 1: 3-7 hari, 2: lebih dari 7 hari
 let AGE = -1; // 0: 18 tahun ke atas, 1: di bawah 18
-
 const OBAT = DAFTAR_OBAT; // daftar obat (ada di util.js)
-const DURASI = ['Kurang dari 3 hari', '3-7 hari', 'Lebih dari 7 hari'];
+
+const DURASI = ['Kurang dari 3 hari', '3–7 hari', 'Lebih dari 7 hari'];
 
 const obatById = (id) => OBAT.find((o) => o.id === id);
+
 const huruf = (s) => s.trim().charAt(0).toUpperCase() + s.trim().slice(1);
 
 // cari gejala yang cocok dengan tulisan pengguna
 function cari(q) {
   q = q.toLowerCase().trim();
   if (!q) return [];
+
   return Object.keys(PANDUAN).filter((k) => {
     if (k.toLowerCase().includes(q)) return true;
     return KATA_KUNCI[k].some((w) => w.includes(q) || (w.length > 3 && q.includes(w)));
@@ -44,7 +46,7 @@ function gambar() {
   $('terpilih').innerHTML = S.length
     ? S.map(
         (s, i) => `<button type="button" class="chip btn btn-primary" aria-pressed="true"
-          data-i="${i}" aria-label="Hapus ${esc(s)}">${esc(s)} x</button>`
+          data-i="${i}" aria-label="Hapus ${esc(s)}">${esc(s)} ×</button>`
       ).join('')
     : '<span class="text-secondary">Belum ada gejala dipilih.</span>';
 
@@ -76,7 +78,9 @@ $('q').oninput = () => {
     .slice(0, 5);
 
   $('saran').innerHTML = cocok
-    .map((k) => `<button type="button" class="chip btn btn-outline-primary" data-n="${k}">+ ${k}</button>`)
+    .map(
+      (k) => `<button type="button" class="chip btn btn-outline-primary" data-n="${k}">+ ${k}</button>`
+    )
     .join('');
 };
 
@@ -112,7 +116,6 @@ function skor(kondisi) {
 
   // kondisi tertentu butuh gejala penciri, kalau tidak ada nilainya dikurangi
   if (kondisi.wajib && !dikenal.some((x) => kondisi.wajib.includes(x))) nilai *= 0.5;
-
   // tipes dan DBD baru masuk akal kalau gejalanya sudah beberapa hari
   if (kondisi.minDurasi && DUR < kondisi.minDurasi) nilai *= 0.3;
   if (kondisi.nama.startsWith('Flu') && DUR === 2) nilai *= 0.6;
@@ -120,22 +123,18 @@ function skor(kondisi) {
   return nilai;
 }
 
+// obat apotek untuk gejala yang dipilih, aturannya ada di OBAT_GEJALA (data/gejala.js)
 function obatUntuk() {
   const id = [];
-  const tambahObat = (x) => {
-    if (!id.includes(x)) id.push(x);
-  };
 
   S.forEach((k) => {
-    if (['Demam', 'Sakit kepala', 'Nyeri otot', 'Sakit tenggorokan'].includes(k)) {
-      tambahObat('parasetamol');
-    }
-    if (k === 'Batuk') tambahObat('sirup-batuk');
-    if (k === 'Diare') tambahObat('oralit');
-    if ((k === 'Nyeri perut' || k === 'Mual') && !S.includes('Diare')) tambahObat('antasida');
+    (OBAT_GEJALA[k] || []).forEach((x) => {
+      if (!id.includes(x)) id.push(x);
+    });
   });
 
-  return id;
+  // antasida tidak disarankan kalau ada diare
+  return S.includes('Diare') ? id.filter((x) => x !== 'antasida') : id;
 }
 
 function htmlObat() {
@@ -143,14 +142,17 @@ function htmlObat() {
 
   if (S.includes('Demam') && DUR >= 1) {
     h += `<div class="alert alert-danger my-3">
-      <b>Demam sudah lebih dari 3 hari?</b> Sebaiknya periksa ke dokter. Obat di bawah hanya meredakan gejala. Jangan minum antibiotik tanpa resep, dan hindari aspirin atau ibuprofen bila curiga DBD.
+      <b>Demam sudah lebih dari 3 hari?</b> Sebaiknya periksa ke dokter. Obat di bawah hanya
+      meredakan gejala. Jangan minum antibiotik tanpa resep, dan hindari aspirin atau ibuprofen
+      bila curiga DBD.
     </div>`;
   }
 
   if (AGE < 0) {
     return (
       h +
-      '<p class="text-secondary">Pilih usiamu di atas, lalu tekan lagi "Lihat kemungkinan" untuk melihat aturan pakai.</p>'
+      '<p class="text-secondary">Pilih usiamu di atas, lalu tekan lagi "Lihat kemungkinan" ' +
+      'untuk melihat aturan pakai.</p>'
     );
   }
 
@@ -158,7 +160,8 @@ function htmlObat() {
   if (!daftar.length) {
     return (
       h +
-      '<p class="text-secondary">Belum ada obat bebas yang cocok untuk gejala ini. Konsultasi dengan dokter bisa membantu.</p>'
+      '<p class="text-secondary">Belum ada obat bebas yang cocok untuk gejala ini. ' +
+      'Konsultasi dengan dokter bisa membantu.</p>'
     );
   }
 
@@ -166,11 +169,12 @@ function htmlObat() {
     .map((id) => {
       const o = obatById(id);
       const r = REKOMENDASI[id];
-      if (!o) return '';
+      if (!o || !r) return '';
 
       const aturan =
         AGE === 1
-          ? 'Dosis anak dan remaja bergantung pada berat badan dan produk. Baca label kemasan atau tanyakan ke apoteker atau dokter.'
+          ? 'Dosis anak dan remaja bergantung pada berat badan dan produk. ' +
+            'Baca label kemasan atau tanyakan ke apoteker atau dokter.'
           : r.dewasa;
 
       return `
@@ -191,7 +195,9 @@ function htmlObat() {
   return (
     h +
     kartu +
-    '<p class="text-secondary">Hentikan obat dan periksa ke tenaga kesehatan bila tidak membaik dalam 3 hari atau memburuk. Tanyakan ke apoteker lebih dulu jika hamil atau menyusui, punya alergi atau penyakit hati, ginjal, atau lambung, atau sedang minum obat lain.</p>'
+    `<p class="text-secondary">Hentikan obat dan periksa ke tenaga kesehatan bila tidak membaik
+    dalam 3 hari atau memburuk. Tanyakan ke apoteker lebih dulu jika hamil atau menyusui, punya
+    alergi atau penyakit hati, ginjal, atau lambung, atau sedang minum obat lain.</p>`
   );
 }
 
@@ -208,11 +214,13 @@ $('btn-hasil').onclick = () => {
 
   let h = '';
   if (S.includes('Demam') && DUR < 0) {
-    h += '<p class="text-secondary">Tip: isi sudah berapa lama gejalamu supaya hasilnya lebih tepat.</p>';
+    h += '<p class="text-secondary">Tip: isi sudah berapa lama gejalamu ' +
+      'supaya hasilnya lebih tepat.</p>';
   }
 
   h += `<h2 class="h4">Kemungkinan kondisi</h2>
-    <p class="text-secondary">Ini hanya kemungkinan berdasarkan gejala yang kamu tulis, bukan diagnosis. Banyak penyakit punya gejala awal yang mirip.</p>`;
+    <p class="text-secondary">Ini hanya kemungkinan berdasarkan gejala yang kamu tulis, bukan
+    diagnosis. Banyak penyakit punya gejala awal yang mirip.</p>`;
 
   if (urut.length) {
     h += urut
@@ -234,8 +242,8 @@ $('btn-hasil').onclick = () => {
       })
       .join('');
   } else {
-    h +=
-      '<div class="card card-body"><p class="mb-0">Belum ada kondisi yang cocok. Coba tambahkan gejala lain atau konsultasi dengan dokter.</p></div>';
+    h += `<div class="card card-body"><p class="mb-0">Belum ada kondisi yang cocok. Coba
+      tambahkan gejala lain atau konsultasi dengan dokter.</p></div>`;
   }
 
   h += htmlObat();
@@ -244,7 +252,6 @@ $('btn-hasil').onclick = () => {
     esc(k),
     `<ol class="mb-0">${(PANDUAN[k] || UMUM).map((x) => `<li>${x}</li>`).join('')}</ol>`
   ]);
-
   h += '<h2 class="h4 mt-4">Perawatan awal di rumah</h2>' + accordion('rawat', rawat);
 
   h += `
@@ -254,7 +261,8 @@ $('btn-hasil').onclick = () => {
       <a class="btn btn-outline-primary" target="_blank" rel="noopener"
         href="https://www.google.com/maps/search/puskesmas+terdekat">Faskes terdekat</a>
     </div>
-    <p class="text-secondary">Memastikan penyakit memerlukan pemeriksaan dokter dan, bila perlu, tes laboratorium. Sumber: [nama dokter atau lembaga], diperbarui [tanggal].</p>`;
+    <p class="text-secondary">Memastikan penyakit memerlukan pemeriksaan dokter dan, bila perlu,
+    tes laboratorium. Sumber: [nama dokter atau lembaga], diperbarui [tanggal].</p>`;
 
   $('hasil').innerHTML = h;
 };
@@ -263,5 +271,5 @@ $('hasil').onclick = (e) => {
   const tombol = e.target.closest('[data-obat]');
   if (!tombol) return;
   Cart.add(tombol.dataset.obat);
-  tombol.textContent = 'Ditambahkan';
+  tombol.textContent = 'Ditambahkan ✓';
 };
