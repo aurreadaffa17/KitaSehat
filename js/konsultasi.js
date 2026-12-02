@@ -23,7 +23,7 @@ function tampil() {
             <span class="text-secondary small">${LABEL_LEVEL[d.level]}</span>
           </div>
           <span class="${d.online ? 'text-success fw-semibold' : 'text-secondary'}">
-            ${d.online ? 'Online sekarang' : 'Jadwal: [jam praktik]'}
+            ${d.online ? 'Online sekarang' : 'Jadwal: Offline sekarang'}
           </span>
           <button class="btn btn-primary mt-auto" data-id="${d.id}">Mulai konsultasi</button>
         </article>

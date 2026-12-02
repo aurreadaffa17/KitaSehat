@@ -16,7 +16,7 @@ function tampil() {
           (o) => `	
     <div class="col-6 col-lg-4">	
       <article class="card h-100">	
-        <div class="thumb" style="height: 80px"></div>	
+        <div class="obat-img" style="background-image: url('${o.gambar}')"></div>	
         <div class="card-body d-flex flex-column">	
           <span class="badge ks-tag align-self-start">Obat bebas</span>	
           <h3 class="h6 text-primary mt-2 mb-0">${o.nama}</h3>	

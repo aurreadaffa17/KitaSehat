@@ -201,3 +201,15 @@ h1, .h1 { font-weight: 700; }
 
 .ks-auth label { font-size: .85rem; font-weight: 600; margin-bottom: .25rem; }
 .ks-link { color: var(--ks-bright); font-weight: 600; text-decoration: none; }
+
+.obat-img {
+    height: 140px;
+    border-radius: 1rem 1rem 0 0;
+    background-color: #ffffff;
+    background-position: center;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-origin: content-box; 
+    padding: 12px; 
+    border-bottom: 1px solid #f1f5f9; 
+}

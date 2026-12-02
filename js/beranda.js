@@ -1,4 +1,4 @@
-$('a-terbaru').innerHTML = ARTIKEL.map(kartuArtikel).join('');
+$('a-terbaru').innerHTML = ARTIKEL.slice(0, 4).map(kartuArtikel).join('');
 
 chipGroup($('hero-chips'), ['Demam', 'Batuk', 'Sakit kepala', 'Diare'], { 
     onChange: (v) => {        
